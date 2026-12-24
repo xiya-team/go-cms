@@ -78,7 +78,7 @@ func (c *DeptController) Index() {
 
 		var orderBy string
 		if !helpers.Empty(model.OrderColumnName) && !helpers.Empty(model.OrderType){
-			orderBy = strings.Join([]string{model.OrderColumnName,model.OrderType}," ")
+			orderBy = util.SafeOrderBy(model.OrderColumnName, model.OrderType)
 		}else {
 			orderBy = "created_at DESC"
 		}
@@ -297,7 +297,7 @@ func (c *DeptController) FindAll()  {
 
 		var orderBy string
 		if !helpers.Empty(model.OrderColumnName) && !helpers.Empty(model.OrderType){
-			orderBy = strings.Join([]string{model.OrderColumnName,model.OrderType}," ")
+			orderBy = util.SafeOrderBy(model.OrderColumnName, model.OrderType)
 		}else {
 			orderBy = "created_at DESC"
 		}
